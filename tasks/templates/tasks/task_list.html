@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Task Manager</title>
+    <style>
+      body {
+        font-family: Arial;
+        padding: 20px;
+      }
+      h1 {
+        color: #333;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px;
+      }
+      td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+      .btn-add {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+      }
+      .btn-edit {
+        background-color: #2196f3;
+        color: white;
+        padding: 5px 10px;
+        text-decoration: none;
+      }
+      .btn-delete {
+        background-color: #f44336;
+        color: white;
+        padding: 5px 10px;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My Tasks</h1>
+    <a class="btn-add" href="{% url 'task_create' %}">+ Add Task</a>
+    <br /><br />
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Completed</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>{{ task.title }}</td>
+          <td>{{ task.description }}</td>
+          <td>{{ task.completed }}</td>
+          <td>{{ task.created_at }}</td>
+          <td>
+            <a class="btn-edit" href="{% url 'task_update' task.id %}">Edit</a>
+            <a class="btn-delete" href="{% url 'task_delete' task.id %}"
+              >Delete</a
+            >
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5">No tasks yet!</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
